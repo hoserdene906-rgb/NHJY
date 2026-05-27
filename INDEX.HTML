@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSystem ✦ Сургуулийн систем</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  /* === EDUSYSTEM — PLAYFUL DARK THEME === */
+  --bg:#0f0e1a;--surf:#1a1827;--surf2:#221f35;--surf3:#2a2740;
+  --bdr:#312d4d;--bdr2:#2a2740;
+  --tx:#f0eeff;--tx2:#a89fc8;--tx3:#5e587a;
+  /* accent: indigo-violet */
+  --blue:#7c6ff7;--blue2:#2a2550;--blue3:#c4beff;
+  /* success: teal-green */
+  --green:#2dd4a0;--green2:#0d2e26;--green3:#86efcf;
+  /* danger */
+  --red:#f87171;--red2:#3d1515;--red3:#fca5a5;
+  /* gold accent */
+  --yel:#f5c842;--yel2:#2d2508;--yel3:#fde68a;
+  /* purple deep */
+  --pur:#a78bfa;--pur2:#1e1840;--pur3:#ddd6fe;
+  --sh:0 2px 16px rgba(90,70,200,.13);--sh2:0 8px 40px rgba(90,70,200,.22);
+  --r:16px;--rs:10px;--rx:6px;
+}
+.dark-mode{
+  --bg:#07060f;--surf:#100e1c;--surf2:#181628;--surf3:#201d33;
+  --bdr:#28253d;--bdr2:#201d30;
+  --tx:#ede9ff;--tx2:#9088b8;--tx3:#4a4465;
+  --blue:#9d93ff;--blue2:#1c1840;--blue3:#c4beff;
+  --green:#34d9a8;--green2:#0a2520;--green3:#a7f3d8;
+  --red:#f87171;--red2:#3d1515;--red3:#fca5a5;
+  --yel:#f9d053;--yel2:#2a2005;--yel3:#fef08a;
+  --pur:#c4b5fd;--pur2:#1a1540;--pur3:#ede9fe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .3s,color .3s}
+ 
+/* === EDUSYSTEM EXTRA POLISH === */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+.card{transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 24px rgba(124,111,247,.12)}
+.sbl::after{content:'';display:block;height:1px;background:linear-gradient(90deg,rgba(124,111,247,.4),transparent);position:absolute;bottom:0;left:0;right:0}
+.sbl{position:relative;padding-bottom:1rem;margin-bottom:.2rem}
+/* glow on active nav */
+.ni.active i{filter:drop-shadow(0 0 6px var(--blue))}
+.ni.active.gs i{filter:drop-shadow(0 0 6px var(--green))}
+/* stat card accent top border */
+.sc{border-top:2px solid var(--blue)!important}
+/* badge glow */
+.bdg.b-bl{box-shadow:0 0 8px rgba(124,111,247,.3)}
+.bdg.b-gr{box-shadow:0 0 8px rgba(45,212,160,.25)}
+/* topbar blur */
+.tb{background:rgba(26,24,39,.92)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* login glow ring */
+.lc{box-shadow:0 0 0 1px rgba(124,111,247,.2),0 24px 60px rgba(90,70,200,.25)!important}
+.li{box-shadow:0 4px 16px rgba(124,111,247,.5)}
+/* input focus glow */
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(124,111,247,.15)}
+/* hero gradient title */
+.lt{background:linear-gradient(135deg,#c4beff,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* AI win */
+.ai-win{border:1px solid rgba(124,111,247,.3)!important;box-shadow:0 8px 40px rgba(90,70,200,.3)!important}
+/* msg bubbles */
+.ai-msg.bot{border:1px solid var(--bdr)}
+/* pulse dot color */
+.ai-win-status-dot{background:#2dd4a0!important}
+.aidot{background:var(--pur)!important}
+ 
+/* LOGIN */
+.lw{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;background:radial-gradient(ellipse at 60% 30%,#2a1f5a 0%,#0f0e1a 60%)}
+.lc{background:var(--surf);border:1px solid var(--bdr);border-radius:22px;padding:2.25rem;width:400px;max-width:100%;box-shadow:var(--sh2)}
+.ll{display:flex;align-items:center;gap:12px;margin-bottom:1.75rem}
+.li{width:42px;height:42px;background:linear-gradient(135deg,#7c6ff7,#a78bfa);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.lt{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.ls{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace}
+.rtabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surf2);border-radius:10px;padding:4px;margin-bottom:1rem}
+.rtab{padding:8px;border-radius:7px;border:none;background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--tx2);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Outfit',sans-serif}
+.rtab.active{background:var(--surf);color:var(--tx);box-shadow:var(--sh)}
+.fi{margin-bottom:12px}
+.fi label{font-size:11px;color:var(--tx2);font-weight:600;display:block;margin-bottom:4px;letter-spacing:.3px;text-transform:uppercase}
+.fi input,.fi select,.fi textarea{width:100%;padding:9px 12px;border:1.5px solid var(--bdr);border-radius:var(--rs);font-size:13px;background:var(--surf2);color:var(--tx);outline:none;transition:border .15s;font-family:'Outfit',sans-serif}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--blue)}
+.fi textarea{resize:vertical;min-height:72px}
+.hint{font-size:11px;color:var(--tx3);margin-top:5px;font-family:'DM Mono',monospace}
+.err{color:var(--red);font-size:12px;margin-top:8px;display:none;align-items:center;gap:5px}
+.ok{color:var(--green);font-size:12px;margin-top:8px;display:none}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'Outfit',sans-serif;white-space:nowrap}
+.bp{background:linear-gradient(135deg,#7c6ff7,#a78bfa);color:#fff;border:none}.bp:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 18px rgba(124,111,247,.4)}
+.bg{background:transparent;color:var(--tx2);border:1px solid var(--bdr)}.bg:hover{background:var(--surf2);color:var(--tx)}
+.bd{background:var(--red2);color:var(--red3)}.bd:hover{opacity:.82}
+.bgrn{background:var(--green2);color:var(--green3)}.bgrn:hover{opacity:.85}
+.bfull{width:100%;justify-content:center;padding:10px}
+.ib{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:var(--rs);border:1px solid var(--bdr);background:transparent;cursor:pointer;color:var(--tx2);transition:all .15s;font-size:16px}
+.ib:hover{background:var(--surf2);color:var(--tx)}
+/* LAYOUT */
+.app{display:flex;min-height:100vh}
+.sb{width:220px;background:linear-gradient(180deg,#1e1a38 0%,#17142b 100%);border-right:1px solid var(--bdr);padding:1.1rem .9rem;display:flex;flex-direction:column;gap:2px;flex-shrink:0;transition:all .3s}
+.sbl{display:flex;align-items:center;gap:9px;padding:2px 8px;margin-bottom:1.1rem}
+.sbi{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
+.tli{background:linear-gradient(135deg,#7c6ff7,#a78bfa)}.sti{background:linear-gradient(135deg,#2dd4a0,#06b6d4)}
+.sbn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbr{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;color:var(--tx2);transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif}
+.ni:hover{background:var(--surf2);color:var(--tx)}
+.ni.active{background:linear-gradient(90deg,rgba(124,111,247,.25),rgba(167,139,250,.1));color:var(--blue3);border-left:3px solid var(--blue)}
+.ni.active.gs{background:linear-gradient(90deg,rgba(45,212,160,.2),rgba(45,212,160,.05));color:var(--green3);border-left:3px solid var(--green)}
+.ni i{font-size:17px;flex-shrink:0}
+.sbb{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb{background:var(--surf);border-bottom:1px solid var(--bdr);backdrop-filter:blur(8px);padding:.85rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tbt{font-size:16px;font-weight:700;letter-spacing:-.3px}
+.tbr{display:flex;align-items:center;gap:7px}
+.ct{flex:1;padding:1.4rem;overflow-y:auto}
+/* CARDS */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:1.1rem;box-shadow:var(--sh)}
+.ctit{font-size:14px;font-weight:700;margin-bottom:.9rem}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.1rem}
+.sc{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;text-align:center}
+.sn{font-size:28px;font-weight:800;letter-spacing:-1px}
+.sl{font-size:11px;color:var(--tx3);margin-top:3px;text-transform:uppercase;letter-spacing:.4px;font-weight:500}
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bdr)}
+table{width:100%;border-collapse:collapse;background:var(--surf);font-size:13px}
+th{padding:9px 13px;text-align:left;font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px;background:var(--surf2);border-bottom:1px solid var(--bdr)}
+td{padding:10px 13px;border-bottom:1px solid var(--bdr2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surf2)}
+/* SCHEDULE */
+.gw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bdr);box-shadow:var(--sh)}
+.sg2{display:grid;grid-template-columns:58px repeat(6,1fr);min-width:520px;background:var(--surf);border-radius:var(--r);overflow:hidden}
+.gc{border-right:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);padding:5px;font-size:11px;min-height:56px;position:relative}
+.gc:last-child{border-right:none}
+.gh{background:var(--surf2);font-weight:700;font-size:10px;color:var(--tx3);text-align:center;padding:9px 3px;min-height:auto!important;display:flex;align-items:center;justify-content:center;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--bdr)}
+.gt{color:var(--tx3);font-size:9px;font-family:'DM Mono',monospace;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--surf2);padding:3px;line-height:1.3}
+.lb{border-radius:7px;padding:5px 7px;font-size:10px;cursor:pointer;transition:all .15s;height:100%;display:flex;flex-direction:column;gap:2px;position:relative}
+.lb:hover{filter:brightness(.93)}
+.lbn{font-weight:700;font-size:11px}
+.lbs{opacity:.7;font-size:9px;display:flex;align-items:center;gap:2px}
+.lbd{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.18);display:none;align-items:center;justify-content:center;font-size:10px;cursor:pointer;border:none;color:inherit}
+.lb:hover .lbd{display:flex}
+.ge{cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--bdr);transition:background .15s}
+.ge:hover{background:var(--surf2)}
+.gep{font-size:18px;opacity:0;transition:opacity .2s;color:var(--tx3)}
+.ge:hover .gep{opacity:1}
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:600}
+.b-bl{background:var(--blue2);color:var(--blue3)}
+.b-gr{background:var(--green2);color:var(--green3)}
+.b-rd{background:var(--red2);color:var(--red3)}
+.b-yl{background:var(--yel2);color:var(--yel3)}
+.b-pu{background:var(--pur2);color:var(--pur3)}
+/* MODAL */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(4px)}
+.mbg.open{display:flex;animation:fi .2s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.mb{background:var(--surf);border-radius:var(--r);padding:1.6rem;width:400px;max-width:95vw;box-shadow:var(--sh2);border:1px solid var(--bdr);animation:su .2s;max-height:90vh;overflow-y:auto}
+.mb.wide{width:580px}
+@keyframes su{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.mb h3{font-size:16px;font-weight:700;margin-bottom:1.1rem}
+.br{display:flex;gap:7px;justify-content:flex-end;margin-top:13px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+/* HW */
+.hwi{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:var(--r);border:1px solid var(--bdr);background:var(--surf);margin-bottom:7px;transition:box-shadow .15s}
+.hwi:hover{box-shadow:var(--sh)}
+.hwc{width:16px;height:16px;margin-top:2px;cursor:pointer;accent-color:var(--green);flex-shrink:0}
+/* AI */
+.aip{background:var(--pur2);border:1px solid var(--pur);border-radius:var(--r);padding:1.1rem;margin-bottom:1rem}
+.aidot{width:7px;height:7px;border-radius:50%;background:var(--pur);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.aib{font-size:13px;color:var(--tx2);line-height:1.6;white-space:pre-line;margin-top:.5rem}
+/* NOTIF */
+.ns{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:6px;z-index:300;pointer-events:none}
+.nf{background:var(--tx);color:var(--bg);padding:9px 15px;border-radius:var(--rs);font-size:13px;font-weight:500;box-shadow:var(--sh2);display:flex;align-items:center;gap:7px;animation:ni2 .3s;pointer-events:auto}
+@keyframes ni2{from{transform:translateX(14px);opacity:0}to{transform:none;opacity:1}}
+/* MISC */
+.es{text-align:center;padding:2.5rem;color:var(--tx3)}
+.es i{font-size:34px;display:block;margin-bottom:10px;opacity:.3}
+.es p{font-size:13px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.stit{font-size:14px;font-weight:700}
+.cdots{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.cdot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:all .15s}
+.pb{height:5px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-top:5px}
+.pf{height:100%;border-radius:3px;background:var(--blue);transition:width .5s}
+.pf.gr{background:var(--green)}
+@media(max-width:680px){
+  .sb{width:50px;padding:.7rem .45rem}
+  .sbn,.sbr,.nlb{display:none}
+  .sbl{padding:0;justify-content:center}
+  .ni{justify-content:center;padding:9px}
+  .sg{grid-template-columns:1fr 1fr}
+  .fr{grid-template-columns:1fr}
+  .ct{padding:1rem}
+}
+</style>
+</head>
+<body>
+ 
+<!-- ══ LOGIN ══ -->
+<div id="ls" class="lw">
+  <div class="lc">
+    <div class="ll">
+      <div class="li"><i class="ti ti-school"></i></div>
+      <div><div class="lt">EduSystem</div><div class="ls2">СУРГУУЛИЙН ПЛАТФОРМ</div></div>
+    </div>
+    <div class="rtabs" id="auth-tabs">
+      <button class="rtab active" id="lt-l" onclick="authMode('login')"><i class="ti ti-login"></i> Нэвтрэх</button>
+      <button class="rtab" id="lt-r" onclick="authMode('reg')"><i class="ti ti-user-plus"></i> Бүртгүүлэх</button>
+    </div>
+    <div class="rtabs">
+      <button class="rtab active" id="rt-t" onclick="setRole('teacher')"><i class="ti ti-chalkboard"></i> Багш</button>
+      <button class="rtab" id="rt-s" onclick="setRole('student')"><i class="ti ti-user-graduate"></i> Сурагч</button>
+    </div>
+ 
+    <!-- LOGIN -->
+    <div id="lf">
+      <div class="fi"><label>Нэвтрэх нэр</label><input id="lu" placeholder="Нэвтрэх нэр" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="fi"><label>Нууц үг</label><input id="lp" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()">
+        <div class="hint" id="lhint">Багш: admin/1234 · Сурагч: student/1234</div>
+      </div>
+      <button class="btn bp bfull" onclick="doLogin()"><i class="ti ti-login"></i> Нэвтрэх</button>
+      <div class="err" id="lerr"><i class="ti ti-alert-circle"></i><span id="lerr-msg">Нэвтрэх нэр эсвэл нууц үг буруу</span></div>
+    </div>
+ 
+    <!-- REGISTER -->
+    <div id="rf" style="display:none">
+      <div class="fi"><label>Бүтэн нэр</label><input id="rn" placeholder="Овог Нэр"></div>
+      <div class="fi"><label>Нэвтрэх нэр</label><input id="ru" placeholder="username (латин)"></div>
+      <div id="rfstud" style="display:none">
+        <div class="fi"><label>Багш сонгох (зөвшөөрөл авах)</label>
+          <select id="rtsel"><option value="">Багш сонгохгүй (шууд нэвтэрнэ)</option></select>
+          <div class="hint">Багш сонговол зөвшөөрлийг хүлээнэ</div>
+        </div>
+        <div class="fi"><label>Анги</label><input id="rcls" placeholder="жишээ: 10А"></div>
+      </div>
+      <div id="rfteach">
+        <div class="fi"><label>Хичээлийн чиглэл</label><input id="rsub" placeholder="жишээ: Математик"></div>
+      </div>
+      <div class="fi"><label>Нууц үг</label><input id="rp" type="password" placeholder="Нууц үг (4+ тэмдэгт)"></div>
+      <div class="fi"><label>Нууц үг давтах</label><input id="rp2" type="password" placeholder="Давтах" onkeydown="if(event.key==='Enter')doReg()"></div>
+      <button class="btn bp bfull" onclick="doReg()"><i class="ti ti-user-plus"></i> Бүртгүүлэх</button>
+      <div class="err" id="rerr"><i class="ti ti-alert-circle"></i><span id="rerr-msg"></span></div>
+      <div class="ok" id="rok"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══ APP ══ -->
+<div id="as" class="app" style="display:none">
+  <aside class="sb" id="sb">
+    <div class="sbl">
+      <div class="sbi" id="sbi"><i class="ti ti-school"></i></div>
+      <div><div class="sbn" id="sbn">—</div><div class="sbr" id="sbr">ХЭРЭГЛЭГЧ</div></div>
+    </div>
+    <div id="nav"></div>
+    <div class="sbb">
+      <button class="ni" onclick="toggleTheme()"><i class="ti ti-moon" id="thi"></i><span class="nlb"> Dark</span></button>
+      <button class="ni" onclick="doLogout()"><i class="ti ti-logout"></i><span class="nlb"> Гарах</span></button>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="tb"><span class="tbt" id="tbt">Нүүр</span><div class="tbr" id="tbr"></div></div>
+    <div class="ct" id="ct"></div>
+  </div>
+</div>
+ 
+<div class="mbg" id="mbg" onclick="closeMod(event)"><div class="mb" id="mbox"></div></div>
+<div class="ns" id="ns"></div>
+ 
+<script>
+const DAYS=['Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+const TLBL=['08:00–09:30','09:40–11:10','11:20–12:50','13:30–15:00','15:10–16:40','16:50–18:20'];
+const TSTR=['08:00','09:40','11:20','13:30','15:10','16:50'];
+const CL=[{bg:'#ddd6fe',tx:'#4c1d95'},{bg:'#bbf7d0',tx:'#14532d'},{bg:'#fed7aa',tx:'#7c2d12'},{bg:'#bae6fd',tx:'#0c4a6e'},{bg:'#fef08a',tx:'#713f12'},{bg:'#fbcfe8',tx:'#831843'}];
+const CD=[{bg:'#3b2a6e',tx:'#c4b5fd'},{bg:'#1a3d2a',tx:'#86efac'},{bg:'#4a2010',tx:'#fdba74'},{bg:'#0a2d40',tx:'#7dd3fc'},{bg:'#3d3000',tx:'#fde047'},{bg:'#4a1030',tx:'#f9a8d4'}];
+ 
+let dark=localStorage.getItem('edu_dk')==='1';
+if(dark)document.documentElement.className='dark-mode';
+function C(){return dark?CD:CL;}
+ 
+let DB={
+  teachers:[{id:'t1',name:'Болд багш',user:'admin',pass:'1234',subject:'Математик'},{id:'t2',name:'Цэцэг багш',user:'tsetseg',pass:'1234',subject:'Физик'}],
+  students:[{id:'s1',name:'Батбаяр',user:'student',pass:'1234',class:'10А',approved:true},{id:'s2',name:'Оюунтуяа',user:'oyuntuya',pass:'1234',class:'10А',approved:true}],
+  lessons:[{id:'l1',tid:'t1',name:'Математик',day:0,time:0,room:'201',color:0},{id:'l2',tid:'t1',name:'Математик',day:2,time:1,room:'201',color:0},{id:'l3',tid:'t1',name:'Математик',day:4,time:0,room:'201',color:0},{id:'l4',tid:'t2',name:'Физик',day:1,time:2,room:'Lab-3',color:1},{id:'l5',tid:'t2',name:'Физик',day:3,time:2,room:'Lab-3',color:1}],
+  homework:[{id:'h1',tid:'t1',title:'Тэгшитгэл бодлого',desc:'45-р хуудас 1-10 бодлого',due:'2026-06-10',subs:[]},{id:'h2',tid:'t2',title:'Ньютоны хуулиуд',desc:'3 хуулийг тодорхойлж жишээ бичнэ үү',due:'2026-06-12',subs:[]}],
+  grades:[],
+  attend:[],
+  exams:[{id:'e1',tid:'t1',title:'Дундын шалгалт',subject:'Математик',date:'2026-06-15',time:'09:00',room:'201',note:'Бүлэг 1–3'},{id:'e2',tid:'t2',title:'Физикийн шалгалт',subject:'Физик',date:'2026-06-18',time:'11:00',room:'Lab-3',note:'Механик'}],
+  msgs:[],
+  anns:[],
+};
+try{const s=localStorage.getItem('edu_db2');if(s)DB=JSON.parse(s);}catch(e){}
+function save(){localStorage.setItem('edu_db2',JSON.stringify(DB));}
+ 
+let CU=null,CR=null,LR='teacher',ELI=null,SC=0,AT='home';
+ 
+// ══════════ AUTH ══════════
+function authMode(m){
+  const isL=m==='login';
+  document.getElementById('lt-l').classList.toggle('active',isL);
+  document.getElementById('lt-r').classList.toggle('active',!isL);
+  document.getElementById('lf').style.display=isL?'':'none';
+  document.getElementById('rf').style.display=isL?'none':'';
+  document.getElementById('lerr').style.display='none';
+  document.getElementById('rerr').style.display='none';
+  document.getElementById('rok').style.display='none';
+  if(!isL)fillTeacherSel();
+}
+function fillTeacherSel(){
+  const s=document.getElementById('rtsel');
+  s.innerHTML='<option value="">Багш сонгохгүй (шууд нэвтэрнэ)</option>'+DB.teachers.map(t=>`<option value="${t.id}">${t.name} (${t.subject})</option>`).join('');
+}
+function setRole(r){
+  LR=r;
+  document.getElementById('rt-t').classList.toggle('active',r==='teacher');
+  document.getElementById('rt-s').classList.toggle('active',r==='student');
+  document.getElementById('lhint').textContent=r==='teacher'?'Багш: admin/1234 · tsetseg/1234':'Сурагч: student/1234 · oyuntuya/1234';
+  const rs=document.getElementById('rfstud'),rt=document.getElementById('rfteach');
+  if(rs&&rt){rs.style.display=r==='student'?'':'none';rt.style.display=r==='teacher'?'':'none';}
+}
+function doLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  const list=LR==='teacher'?DB.teachers:DB.students;
+  const found=list.find(x=>x.user===u&&x.pass===p);
+  const errEl=document.getElementById('lerr');
+  const msgEl=document.getElementById('lerr-msg');
+  if(!found){msgEl.textContent='Нэвтрэх нэр эсвэл нууц үг буруу';errEl.style.display='flex';return;}
+  if(LR==='student'&&found.approved===false){msgEl.textContent='Таны бүртгэл багшийн зөвшөөрлийг хүлээж байна';errEl.style.display='flex';return;}
+  errEl.style.display='none';
+  CU=found;CR=LR;
+  document.getElementById('ls').style.display='none';
+  document.getElementById('as').style.display='flex';
+  initApp();
+}
+function doReg(){
+  const name=document.getElementById('rn').value.trim();
+  const user=document.getElementById('ru').value.trim();
+  const pass=document.getElementById('rp').value;
+  const pass2=document.getElementById('rp2').value;
+  const eEl=document.getElementById('rerr'),eMsg=document.getElementById('rerr-msg'),oEl=document.getElementById('rok');
+  eEl.style.display='none';oEl.style.display='none';
+  function showE(m){eMsg.textContent=m;eEl.style.display='flex';}
+  if(!name||!user||!pass)return showE('Бүх талбарыг бөглөнө үү');
+  if(pass.length<4)return showE('Нууц үг дор хаяж 4 тэмдэгт байна');
+  if(pass!==pass2)return showE('Нууц үг таарахгүй байна');
+  if([...DB.teachers,...DB.students].find(x=>x.user===user))return showE('Нэвтрэх нэр аль хэдийн байна');
+  if(LR==='teacher'){
+    const sub=document.getElementById('rsub').value.trim();
+    if(!sub)return showE('Хичээлийн чиглэл оруулна уу');
+    DB.teachers.push({id:'t'+Date.now(),name,user,pass,subject:sub});
+    save();oEl.textContent='✓ Бүртгэл амжилттай! Нэвтэрч болно.';oEl.style.display='block';
+    setTimeout(()=>authMode('login'),1800);
+  } else {
+    const tid=document.getElementById('rtsel').value;
+    const cls=document.getElementById('rcls').value.trim();
+    if(!cls)return showE('Анги оруулна уу');
+    DB.students.push({id:'s'+Date.now(),name,user,pass,class:cls,teacherId:tid,approved:!tid});
+    save();
+    oEl.textContent=tid?'✓ Хүсэлт илгээгдлээ! Багш зөвшөөрснөөр нэвтэрч болно.':'✓ Бүртгэл амжилттай!';
+    oEl.style.display='block';
+    setTimeout(()=>authMode('login'),2000);
+  }
+}
+function doLogout(){
+  CU=null;CR=null;AT='home';
+  document.getElementById('as').style.display='none';
+  document.getElementById('ls').style.display='flex';
+  document.getElementById('lu').value='';document.getElementById('lp').value='';
+  authMode('login');
+}
+ 
+// ══════════ APP INIT ══════════
+function initApp(){
+  document.getElementById('sbi').className='sbi '+(CR==='teacher'?'tli':'sti');
+  document.getElementById('sbn').textContent=CU.name;
+  document.getElementById('sbr').textContent=CR==='teacher'?'БАГШ':'СУРАГЧ';
+  const nav=document.getElementById('nav');
+  if(CR==='teacher'){
+    nav.innerHTML=navBtn('home','ti-layout-dashboard','Нүүр')+navBtn('schedule','ti-calendar-week','Хуваарь')+navBtn('homework','ti-clipboard-list','Даалгавар')+navBtn('attend','ti-user-check','Ирц')+navBtn('exams','ti-writing','Шалгалт')+navBtn('msgs','ti-message-2','Мессеж')+navBtn('students','ti-users','Сурагчид')+navBtn('ai','ti-sparkles','AI шинжилгээ');
+  } else {
+    nav.innerHTML=navBtn('home','ti-layout-dashboard','Нүүр')+navBtn('schedule','ti-calendar-week','Хуваарь')+navBtn('homework','ti-clipboard-list','Даалгавар')+navBtn('grades','ti-chart-bar','Дүн')+navBtn('exams','ti-writing','Шалгалт')+navBtn('msgs','ti-message-2','Мессеж')+navBtn('ranking','ti-trophy','Рейтинг')+navBtn('ai','ti-sparkles','AI зөвлөгч');
+  }
+  goTab('home');
+}
+function navBtn(id,icon,label){return`<button class="ni" onclick="goTab('${id}')" id="nv-${id}"><i class="ti ${icon}"></i><span class="nlb"> ${label}</span></button>`;}
+ 
+const TITLES={home:'Нүүр хуудас',schedule:'Хичээлийн хуваарь',homework:()=>CR==='teacher'?'Даалгавар удирдах':'Даалгаврууд',attend:'Ирц бүртгэл',exams:'Шалгалтын хуанли',msgs:'Мессеж',students:'Сурагчид',grades:'Дүн & График',ranking:'Рейтинг',ai:()=>CR==='teacher'?'AI шинжилгээ':'AI зөвлөгч'};
+ 
+function goTab(tab){
+  AT=tab;
+  document.querySelectorAll('.ni').forEach(el=>el.classList.remove('active','gs'));
+  const ne=document.getElementById('nv-'+tab);
+  if(ne){ne.classList.add('active');if(CR==='student')ne.classList.add('gs');}
+  const t=TITLES[tab];
+  document.getElementById('tbt').textContent=typeof t==='function'?t():t||tab;
+  const tr=document.getElementById('tbr');tr.innerHTML='';
+  if(tab==='schedule'&&CR==='teacher')tr.innerHTML=`<button class="btn bp" onclick="openAddL()"><i class="ti ti-plus"></i> Хичээл нэмэх</button>`;
+  if(tab==='homework'&&CR==='teacher')tr.innerHTML=`<button class="btn bp" onclick="openAddHW()"><i class="ti ti-plus"></i> Даалгавар нэмэх</button>`;
+  if(tab==='exams'&&CR==='teacher')tr.innerHTML=`<button class="btn bp" onclick="openAddExam()"><i class="ti ti-plus"></i> Шалгалт нэмэх</button>`;
+  if(tab==='msgs'&&CR==='teacher')tr.innerHTML=`<button class="btn bp" onclick="openNewMsg()"><i class="ti ti-send"></i> Мессеж илгээх</button>`;
+  const R={home:rHome,schedule:rSchedule,homework:rHW,attend:rAttend,exams:rExams,msgs:rMsgs,students:rStudents,grades:rGrades,ranking:rRanking,ai:rAI};
+  if(R[tab])R[tab]();
+}
+ 
+// ══════════ HOME ══════════
+function rHome(){
+  if(CR==='teacher'){
+    const ml=DB.lessons.filter(l=>l.tid===CU.id).length;
+    const mh=DB.homework.filter(h=>h.tid===CU.id);
+    const pend=mh.reduce((a,h)=>a+h.subs.filter(s=>!s.graded).length,0);
+    const pstu=DB.students.filter(s=>s.teacherId===CU.id&&!s.approved).length;
+    document.getElementById('ct').innerHTML=`
+      <div class="sg">
+        <div class="sc"><div class="sn" style="color:var(--blue)">${ml}</div><div class="sl">Хичээл</div></div>
+        <div class="sc"><div class="sn" style="color:var(--green)">${mh.length}</div><div class="sl">Даалгавар</div></div>
+        <div class="sc"><div class="sn" style="color:var(--yel)">${pend}</div><div class="sl">Шалгах</div></div>
+      </div>
+      ${pstu?`<div style="background:var(--yel2);border:1px solid var(--yel);border-radius:var(--r);padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:10px">
+        <i class="ti ti-clock" style="color:var(--yel3);font-size:20px"></i>
+        <span style="flex:1;font-size:13px;font-weight:600">${pstu} сурагч зөвшөөрөл хүлээж байна</span>
+        <button class="btn bp" onclick="goTab('students')">Харах →</button>
+      </div>`:''}
+      <div class="card" style="margin-bottom:1rem">
+        <div class="ctit">Ойрын даалгаврууд</div>
+        ${mh.slice(0,4).map(h=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr2)">
+          <i class="ti ti-clipboard" style="color:var(--blue);font-size:17px"></i>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">${h.title}</div><div style="font-size:11px;color:var(--tx3)">${h.due} · ${h.subs.length} илгээлт</div></div>
+          <span class="bdg b-bl">${h.subs.filter(s=>!s.graded).length} шинэ</span>
+        </div>`).join('')||'<div class="es"><p>Даалгавар алга</p></div>'}
+      </div>
+      <div class="aip"><div style="display:flex;align-items:center;gap:7px"><div class="aidot"></div><span style="font-size:13px;font-weight:700;color:var(--pur3)">✨ AI зөвлөгч</span></div>
+        <div class="aib">Сурагчдын гүйцэтгэл, хуваарийг шинжлэх боломжтой.</div>
+        <button class="btn bg" style="margin-top:.6rem;font-size:12px" onclick="goTab('ai')">Шинжилгээ хийх →</button></div>`;
+  } else {
+    const mg=DB.grades.filter(g=>g.sid===CU.id);
+    const avg=mg.length?Math.round(mg.reduce((a,g)=>a+g.score,0)/mg.length):null;
+    const pend=DB.homework.filter(h=>!h.subs.find(s=>s.sid===CU.id)).length;
+    const today=new Date().toISOString().slice(0,10);
+    const ue=DB.exams.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+    document.getElementById('ct').innerHTML=`
+      <div class="sg">
+        <div class="sc"><div class="sn" style="color:var(--green)">${DB.lessons.length}</div><div class="sl">Хичээл</div></div>
+        <div class="sc"><div class="sn" style="color:var(--yel)">${pend}</div><div class="sl">Хүлээгдэж буй</div></div>
+        <div class="sc"><div class="sn" style="color:var(--blue)">${avg??'—'}</div><div class="sl">Дундаж дүн</div></div>
+      </div>
+      ${ue.length?`<div class="card" style="margin-bottom:1rem">
+        <div class="ctit">⚡ Ирэх шалгалт</div>
+        ${ue.slice(0,2).map(e=>{const d=Math.round((new Date(e.date)-new Date())/86400000);return`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr2)">
+          <i class="ti ti-writing" style="color:var(--red);font-size:17px"></i>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">${e.title}</div><div style="font-size:11px;color:var(--tx3)">${e.date} ${e.time} · ${e.room}</div></div>
+          <span class="bdg ${d<=3?'b-rd':d<=7?'b-yl':'b-bl'}">${d===0?'Өнөөдөр':d+'х'}</span>
+        </div>`}).join('')}
+      </div>`:''}
+      <div class="card" style="margin-bottom:1rem">
+        <div class="ctit">Ойрын даалгаврууд</div>
+        ${DB.homework.slice(0,3).map(h=>{const s=h.subs.find(x=>x.sid===CU.id);const t=DB.teachers.find(x=>x.id===h.tid);return`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr2)">
+          <i class="ti ti-clipboard" style="color:var(--green);font-size:17px"></i>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">${h.title}</div><div style="font-size:11px;color:var(--tx3)">${t?t.name:''} · ${h.due}</div></div>
+          ${s?'<span class="bdg b-gr">Илгээсэн</span>':'<span class="bdg b-rd">Хүлээгдэж буй</span>'}
+        </div>`}).join('')||'<div class="es"><p>Даалгавар алга</p></div>'}
+      </div>`;
+  }
+}
+ 
+// ══════════ SCHEDULE ══════════
+function rSchedule(){
+  const ls=CR==='teacher'?DB.lessons.filter(l=>l.tid===CU.id):DB.lessons;
+  const Cs=C();
+  let g=`<div class="gw"><div class="sg2"><div class="gc gh"></div>`;
+  DAYS.forEach(d=>g+=`<div class="gc gh">${d}</div>`);
+  TSTR.forEach((t,ti)=>{
+    g+=`<div class="gc gt">${t}</div>`;
+    DAYS.forEach((_,di)=>{
+      const l=ls.find(x=>x.day===di&&x.time===ti);
+      if(l){const cc=Cs[l.color];g+=`<div class="gc"><div class="lb" style="background:${cc.bg};color:${cc.tx}" onclick="${CR==='teacher'?`openEditL('${l.id}')`:''}">
+        ${CR==='teacher'?`<button class="lbd" onclick="event.stopPropagation();qDelL('${l.id}')">×</button>`:''}
+        <span class="lbn">${l.name}</span><span class="lbs"><i class="ti ti-map-pin"></i>${l.room}</span></div></div>`;}
+      else if(CR==='teacher')g+=`<div class="gc ge" onclick="openAddL(${di},${ti})"><span class="gep">+</span></div>`;
+      else g+=`<div class="gc"></div>`;
+    });
+  });
+  g+=`</div></div>`;
+  document.getElementById('ct').innerHTML=g;
+}
+ 
+function openAddL(day,time){
+  ELI=null;SC=0;
+  showMod('Хичээл нэмэх',`
+    <div class="fi"><label>Хичээлийн нэр</label><input id="fn" value="${CU.subject||''}"></div>
+    <div class="fr"><div class="fi"><label>Өдөр</label><select id="fd">${DAYS.map((d,i)=>`<option value="${i}"${i===(day||0)?' selected':''}>${d}</option>`).join('')}</select></div>
+    <div class="fi"><label>Цаг</label><select id="ft">${TLBL.map((t,i)=>`<option value="${i}"${i===(time||0)?' selected':''}>${t}</option>`).join('')}</select></div></div>
+    <div class="fi"><label>Өрөө</label><input id="fr" placeholder="201-р өрөө"></div>
+    <div class="fi"><label>Өнгө</label><div class="cdots">${C().map((c,i)=>`<div class="cdot" id="cd${i}" style="background:${c.bg};border-color:${i===0?c.tx:'transparent'}" onclick="selC(${i})"></div>`).join('')}</div></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bp" onclick="saveL()">Хадгалах</button></div>`);
+}
+function openEditL(id){
+  const l=DB.lessons.find(x=>x.id===id);if(!l)return;
+  ELI=id;SC=l.color;
+  showMod('Хичээл засах',`
+    <div class="fi"><label>Хичээлийн нэр</label><input id="fn" value="${l.name}"></div>
+    <div class="fr"><div class="fi"><label>Өдөр</label><select id="fd">${DAYS.map((d,i)=>`<option value="${i}"${i===l.day?' selected':''}>${d}</option>`).join('')}</select></div>
+    <div class="fi"><label>Цаг</label><select id="ft">${TLBL.map((t,i)=>`<option value="${i}"${i===l.time?' selected':''}>${t}</option>`).join('')}</select></div></div>
+    <div class="fi"><label>Өрөө</label><input id="fr" value="${l.room}"></div>
+    <div class="fi"><label>Өнгө</label><div class="cdots">${C().map((c,i)=>`<div class="cdot" id="cd${i}" style="background:${c.bg};border-color:${i===SC?c.tx:'transparent'}" onclick="selC(${i})"></div>`).join('')}</div></div>
+    <div class="br"><button class="btn bd" onclick="delL()"><i class="ti ti-trash"></i> Устгах</button><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bp" onclick="saveL()">Хадгалах</button></div>`);
+}
+function selC(i){SC=i;C().forEach((_,j)=>{const e=document.getElementById('cd'+j);if(e)e.style.borderColor=j===i?C()[j].tx:'transparent';});}
+function saveL(){
+  const name=document.getElementById('fn').value.trim();
+  if(!name){notify('Нэр оруулна уу','e');return;}
+  const day=+document.getElementById('fd').value,time=+document.getElementById('ft').value;
+  const conflict=DB.lessons.find(l=>l.day===day&&l.time===time&&l.id!==ELI&&l.tid===CU.id);
+  if(conflict){notify(`${DAYS[day]} ${TLBL[time]}: "${conflict.name}" аль байна`,'e');return;}
+  if(ELI){Object.assign(DB.lessons.find(x=>x.id===ELI),{name,day,time,room:document.getElementById('fr').value,color:SC});notify('Хадгалагдлаа ✓','s');}
+  else{DB.lessons.push({id:'l'+Date.now(),tid:CU.id,name,day,time,room:document.getElementById('fr').value,color:SC});notify('Нэмэгдлээ ✓','s');}
+  save();closeMod();rSchedule();
+}
+function delL(){if(!confirm('Устгах уу?'))return;DB.lessons=DB.lessons.filter(l=>l.id!==ELI);save();closeMod();rSchedule();notify('Устгагдлаа');}
+function qDelL(id){DB.lessons=DB.lessons.filter(l=>l.id!==id);save();rSchedule();notify('Устгагдлаа');}
+ 
+// ══════════ HOMEWORK ══════════
+function rHW(){CR==='teacher'?rTHW():rSHW();}
+function rTHW(){
+  const mh=DB.homework.filter(h=>h.tid===CU.id);
+  document.getElementById('ct').innerHTML=mh.map(h=>{
+    const gr=h.subs.filter(s=>s.graded).length;
+    return`<div class="hwi">
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700">${h.title}</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px">${h.desc}</div>
+        <div style="margin-top:7px;display:flex;gap:7px;flex-wrap:wrap">
+          <span class="bdg b-bl"><i class="ti ti-calendar"></i> ${h.due}</span>
+          <span class="bdg b-gr">${gr}/${h.subs.length} шалгасан</span>
+        </div>
+        <div class="pb" style="margin-top:7px"><div class="pf gr" style="width:${h.subs.length?gr/h.subs.length*100:0}%"></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-left:8px">
+        <button class="btn bg" style="font-size:12px;padding:5px 9px" onclick="viewSubs('${h.id}')"><i class="ti ti-eye"></i> Илгээлт</button>
+        <button class="btn bd" style="font-size:12px;padding:5px 9px" onclick="delHW('${h.id}')"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('')||`<div class="es"><i class="ti ti-clipboard-x"></i><p>Даалгавар алга</p></div>`;
+}
+function rSHW(){
+  const mg=DB.grades.filter(g=>g.sid===CU.id);
+  document.getElementById('ct').innerHTML=DB.homework.map(h=>{
+    const sub=h.subs.find(s=>s.sid===CU.id);
+    const g=mg.find(x=>x.hwId===h.id);
+    const t=DB.teachers.find(x=>x.id===h.tid);
+    const today=new Date();today.setHours(0,0,0,0);
+    const due=new Date(h.due);
+    const diff=Math.round((due-today)/86400000);
+    const dc=diff<0?'b-rd':diff<=3?'b-yl':'b-bl';
+    const dl=diff<0?'Хугацаа өнгөрсөн':diff===0?'Өнөөдөр!':diff+'х өдөр';
+    return`<div class="hwi">
+      ${!sub?`<input type="checkbox" class="hwc" onclick="openSub('${h.id}')">`:`<i class="ti ti-circle-check" style="color:var(--green);font-size:21px;margin-top:2px"></i>`}
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700">${h.title}</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px">${h.desc}</div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="bdg ${sub?'b-gr':dc}"><i class="ti ti-clock"></i> ${sub?'Илгээсэн':dl}</span>
+          <span class="bdg b-pu">${t?t.name:''}</span>
+          ${g?`<span class="bdg b-gr">Дүн: ${g.score}/100</span>`:''}
+        </div>
+        ${g&&g.comment?`<div style="margin-top:7px;padding:7px;background:var(--blue2);border-radius:var(--rx);font-size:12px;color:var(--blue3)"><i class="ti ti-message"></i> ${g.comment}</div>`:''}
+        ${sub?`<div style="margin-top:5px;padding:7px;background:var(--surf2);border-radius:var(--rx);font-size:12px;color:var(--tx2)">${sub.text.substring(0,100)}${sub.text.length>100?'...':''}</div>`:''}
+      </div>
+      ${!sub?`<button class="btn bgrn" style="font-size:12px" onclick="openSub('${h.id}')"><i class="ti ti-upload"></i> Илгээх</button>`:''}
+    </div>`;
+  }).join('')||`<div class="es"><i class="ti ti-clipboard-x"></i><p>Даалгавар алга</p></div>`;
+}
+function openAddHW(){
+  showMod('Даалгавар нэмэх',`
+    <div class="fi"><label>Гарчиг</label><input id="ht" placeholder="Даалгаврын нэр"></div>
+    <div class="fi"><label>Тайлбар</label><textarea id="hd" placeholder="Агуулга..."></textarea></div>
+    <div class="fi"><label>Дуусах огноо</label><input type="date" id="hdue"></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bp" onclick="saveHW()">Нэмэх</button></div>`);
+}
+function saveHW(){
+  const t=document.getElementById('ht').value.trim(),d=document.getElementById('hd').value.trim(),due=document.getElementById('hdue').value;
+  if(!t||!due){notify('Гарчиг болон огноо оруулна уу','e');return;}
+  DB.homework.push({id:'h'+Date.now(),tid:CU.id,title:t,desc:d,due,subs:[]});
+  save();closeMod();notify('Нэмэгдлээ ✓','s');rHW();
+}
+function delHW(id){if(!confirm('Устгах уу?'))return;DB.homework=DB.homework.filter(h=>h.id!==id);save();rHW();notify('Устгагдлаа');}
+function openSub(hwId){
+  const h=DB.homework.find(x=>x.id===hwId);if(!h)return;
+  showMod('Даалгавар илгээх',`
+    <div style="margin-bottom:.9rem;padding:10px;background:var(--surf2);border-radius:var(--rs)"><div style="font-size:13px;font-weight:700">${h.title}</div><div style="font-size:12px;color:var(--tx2);margin-top:3px">${h.desc}</div></div>
+    <div class="fi"><label>Хариулт</label><textarea id="st" placeholder="Хариултаа бичнэ үү..."></textarea></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bgrn" onclick="doSub('${hwId}')"><i class="ti ti-send"></i> Илгээх</button></div>`);
+}
+function doSub(hwId){
+  const text=document.getElementById('st').value.trim();
+  if(!text){notify('Хариулт бичнэ үү','e');return;}
+  const h=DB.homework.find(x=>x.id===hwId);
+  h.subs.push({sid:CU.id,sname:CU.name,text,date:new Date().toLocaleDateString('mn'),graded:false});
+  save();closeMod();notify('Илгээгдлээ ✓','s');rHW();
+}
+function viewSubs(hwId){
+  const h=DB.homework.find(x=>x.id===hwId);if(!h)return;
+  const rows=h.subs.map(s=>{const g=DB.grades.find(x=>x.hwId===hwId&&x.sid===s.sid);
+    return`<tr><td><strong>${s.sname}</strong></td><td style="font-size:12px;max-width:160px">${s.text.substring(0,50)}…</td><td>${s.date}</td>
+    <td>${g?`<span class="bdg b-gr">${g.score}/100</span>`:'<span class="bdg b-yl">—</span>'}</td>
+    <td><button class="btn bg" style="font-size:12px;padding:4px 8px" onclick="openGrade('${hwId}','${s.sid}','${s.sname}')"><i class="ti ti-edit"></i></button></td></tr>`;
+  }).join('');
+  showMod(h.title+' — Илгээлтүүд',`<div class="tw" style="margin-bottom:1rem"><table><thead><tr><th>Сурагч</th><th>Хариулт</th><th>Огноо</th><th>Дүн</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="5" style="text-align:center;padding:16px;color:var(--tx3)">Илгээлт алга</td></tr>'}</tbody></table></div><div style="display:flex;justify-content:flex-end"><button class="btn bg" onclick="closeMod()">Хаах</button></div>`,'wide');
+}
+function openGrade(hwId,sid,sname){
+  const g=DB.grades.find(x=>x.hwId===hwId&&x.sid===sid);
+  showMod(sname+' — Дүн',`
+    <div class="fi"><label>Оноо (0–100)</label><input type="number" id="gs" min="0" max="100" value="${g?g.score:''}"></div>
+    <div class="fi"><label>Сэтгэгдэл</label><textarea id="gc">${g?g.comment:''}</textarea></div>
+    <div class="br"><button class="btn bg" onclick="viewSubs('${hwId}')">Буцах</button><button class="btn bp" onclick="saveGrade('${hwId}','${sid}')">Хадгалах</button></div>`);
+}
+function saveGrade(hwId,sid){
+  const score=+document.getElementById('gs').value,comment=document.getElementById('gc').value.trim();
+  if(isNaN(score)||score<0||score>100){notify('0–100 оруулна уу','e');return;}
+  const ei=DB.grades.findIndex(g=>g.hwId===hwId&&g.sid===sid);
+  const gd={hwId,sid,score,comment,date:new Date().toLocaleDateString('mn')};
+  if(ei>=0)DB.grades[ei]=gd;else DB.grades.push(gd);
+  const h=DB.homework.find(x=>x.id===hwId);
+  const s=h.subs.find(x=>x.sid===sid);if(s)s.graded=true;
+  save();closeMod();notify('Дүн хадгалагдлаа ✓','s');
+}
+ 
+// ══════════ ATTENDANCE ══════════
+function rAttend(){
+  const today=new Date().toISOString().slice(0,10);
+  if(CR==='teacher'){
+    const mls=DB.lessons.filter(l=>l.tid===CU.id);
+    const studs=DB.students.filter(s=>!s.teacherId||s.teacherId===CU.id);
+    document.getElementById('ct').innerHTML=`
+      <div class="card" style="margin-bottom:1rem">
+        <div class="ctit">Ирц бүртгэх</div>
+        <div class="fr" style="margin-bottom:1rem">
+          <div class="fi"><label>Хичээл</label><select id="al">${mls.map(l=>`<option value="${l.id}">${DAYS[l.day]} ${TSTR[l.time]} — ${l.name}</option>`).join('')||'<option>Хичээл алга</option>'}</select></div>
+          <div class="fi"><label>Огноо</label><input type="date" id="ad" value="${today}"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${studs.map(s=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--rs);background:var(--surf2)">
+            <span style="flex:1;font-size:13px;font-weight:600">${s.name} <span style="font-weight:400;color:var(--tx3)">${s.class}</span></span>
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer"><input type="radio" name="ar${s.id}" value="present" checked> Ирсэн</label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer"><input type="radio" name="ar${s.id}" value="absent"> Тасалсан</label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer"><input type="radio" name="ar${s.id}" value="late"> Хоцорсон</label>
+          </div>`).join('')||'<p style="color:var(--tx3);font-size:13px">Сурагч алга</p>'}
+        </div>
+        <div class="br" style="margin-top:1rem"><button class="btn bp" onclick="saveAtt()" style="margin-top:0"><i class="ti ti-device-floppy"></i> Хадгалах</button></div>
+      </div>
+      <div class="card"><div class="ctit">Ирцийн тайлан</div>${attReport()}</div>`;
+  } else {
+    const recs=DB.attend.flatMap(a=>a.records||[]).filter(r=>r.sid===CU.id);
+    const pr=recs.filter(r=>r.status==='present').length;
+    const ab=recs.filter(r=>r.status==='absent').length;
+    const lt=recs.filter(r=>r.status==='late').length;
+    const pct=recs.length?Math.round(pr/recs.length*100):100;
+    document.getElementById('ct').innerHTML=`
+      <div class="sg"><div class="sc"><div class="sn" style="color:var(--green)">${pr}</div><div class="sl">Ирсэн</div></div>
+        <div class="sc"><div class="sn" style="color:var(--red)">${ab}</div><div class="sl">Тасалсан</div></div>
+        <div class="sc"><div class="sn" style="color:${pct>=80?'var(--green)':'var(--red)'}">${pct}%</div><div class="sl">Ирцийн %</div></div>
+      </div>
+      <div class="card"><div class="ctit">Дэлгэрэнгүй</div>
+        ${recs.length?`<div class="tw"><table><thead><tr><th>Хичээл</th><th>Огноо</th><th>Төлөв</th></tr></thead><tbody>${
+          DB.attend.filter(a=>a.records.find(r=>r.sid===CU.id)).map(a=>{
+            const r=a.records.find(r=>r.sid===CU.id);
+            const l=DB.lessons.find(x=>x.id===a.lid);
+            return`<tr><td>${l?l.name:a.lid}</td><td>${a.date}</td><td><span class="bdg ${r.status==='present'?'b-gr':r.status==='absent'?'b-rd':'b-yl'}">${r.status==='present'?'Ирсэн':r.status==='absent'?'Тасалсан':'Хоцорсон'}</span></td></tr>`;
+          }).join('')}</tbody></table></div>`:'<div class="es"><p>Ирцийн бүртгэл алга</p></div>'}
+      </div>`;
+  }
+}
+function attReport(){
+  const studs=DB.students.filter(s=>!s.teacherId||s.teacherId===CU.id);
+  if(!studs.length)return'<div class="es"><p>Сурагч алга</p></div>';
+  return`<div class="tw"><table><thead><tr><th>Сурагч</th><th>Ирсэн</th><th>Тасалсан</th><th>Хоцорсон</th><th>%</th></tr></thead><tbody>${
+    studs.map(s=>{
+      const r=DB.attend.flatMap(a=>a.records||[]).filter(x=>x.sid===s.id);
+      const pr=r.filter(x=>x.status==='present').length;
+      const ab=r.filter(x=>x.status==='absent').length;
+      const lt=r.filter(x=>x.status==='late').length;
+      const pct=r.length?Math.round(pr/r.length*100):100;
+      return`<tr><td><strong>${s.name}</strong></td><td><span class="bdg b-gr">${pr}</span></td><td><span class="bdg b-rd">${ab}</span></td><td><span class="bdg b-yl">${lt}</span></td><td><span class="bdg ${pct>=80?'b-gr':'b-rd'}">${pct}%</span></td></tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+function saveAtt(){
+  const lid=document.getElementById('al').value;
+  const date=document.getElementById('ad').value;
+  if(!lid||!date){notify('Хичээл болон огноо сонгоно уу','e');return;}
+  const studs=DB.students.filter(s=>!s.teacherId||s.teacherId===CU.id);
+  const records=studs.map(s=>{const e=document.querySelector(`input[name="ar${s.id}"]:checked`);return{sid:s.id,status:e?e.value:'present'};});
+  const ei=DB.attend.findIndex(a=>a.lid===lid&&a.date===date);
+  if(ei>=0)DB.attend[ei]={lid,date,records};
+  else DB.attend.push({id:'a'+Date.now(),lid,date,records});
+  save();notify('Ирц хадгалагдлаа ✓','s');rAttend();
+}
+ 
+// ══════════ EXAMS ══════════
+function rExams(){
+  const today=new Date().toISOString().slice(0,10);
+  const exams=CR==='teacher'?DB.exams.filter(e=>e.tid===CU.id):DB.exams;
+  const up=exams.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  const ps=exams.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+  const card=(e,past)=>{
+    const t=DB.teachers.find(x=>x.id===e.tid);
+    const d=Math.round((new Date(e.date)-new Date())/86400000);
+    return`<div style="display:flex;gap:12px;padding:13px;border-radius:var(--r);border:1px solid var(--bdr);background:var(--surf);margin-bottom:7px;${past?'opacity:.55':''}">
+      <div style="width:44px;height:44px;border-radius:9px;background:${past?'var(--surf2)':'var(--blue2)'};display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0">
+        <div style="font-size:11px;font-weight:700;color:${past?'var(--tx3)':'var(--blue3)'}">${e.date.slice(5)}</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700">${e.title}</div>
+        <div style="font-size:12px;color:var(--tx2);margin-top:2px"><i class="ti ti-clock"></i> ${e.time} &nbsp;<i class="ti ti-map-pin"></i> ${e.room}</div>
+        ${e.note?`<div style="font-size:11px;color:var(--tx3);margin-top:2px">${e.note}</div>`:''}
+        ${t&&CR==='student'?`<div style="font-size:11px;color:var(--tx3);margin-top:1px"><i class="ti ti-user"></i> ${t.name}</div>`:''}
+      </div>
+      ${!past?`<span class="bdg ${d<=0?'b-rd':d<=3?'b-yl':'b-bl'}" style="align-self:center">${d<=0?'Өнөөдөр':d+'х'}</span>`:'<span class="bdg b-bl" style="align-self:center">Дууссан</span>'}
+      ${CR==='teacher'?`<button class="btn bd" style="font-size:11px;padding:4px 8px;align-self:center" onclick="delExam('${e.id}')"><i class="ti ti-trash"></i></button>`:''}
+    </div>`;
+  };
+  document.getElementById('ct').innerHTML=`
+    ${up.length?`<div style="margin-bottom:1.25rem"><div class="stit" style="margin-bottom:.7rem">📅 Ирэх шалгалтууд (${up.length})</div>${up.map(e=>card(e,false)).join('')}</div>`:`<div class="es"><i class="ti ti-calendar-off"></i><p>Ирэх шалгалт алга</p></div>`}
+    ${ps.length?`<div><div class="stit" style="margin-bottom:.7rem;color:var(--tx3)">Өнгөрсөн</div>${ps.map(e=>card(e,true)).join('')}</div>`:''}`;
+}
+function openAddExam(){
+  showMod('Шалгалт нэмэх',`
+    <div class="fi"><label>Шалгалтын нэр</label><input id="et" placeholder="жишээ: Улирлын шалгалт"></div>
+    <div class="fr"><div class="fi"><label>Огноо</label><input type="date" id="ed"></div><div class="fi"><label>Цаг</label><input type="time" id="etm" value="09:00"></div></div>
+    <div class="fr"><div class="fi"><label>Өрөө</label><input id="er" placeholder="201-р өрөө"></div><div class="fi"><label>Хичээл</label><input id="es2" value="${CU.subject||''}"></div></div>
+    <div class="fi"><label>Тэмдэглэл</label><input id="en" placeholder="жишээ: Бүлэг 1–5"></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bp" onclick="saveExam()">Нэмэх</button></div>`);
+}
+function saveExam(){
+  const t=document.getElementById('et').value.trim(),d=document.getElementById('ed').value;
+  if(!t||!d){notify('Нэр болон огноо оруулна уу','e');return;}
+  DB.exams.push({id:'e'+Date.now(),tid:CU.id,title:t,subject:document.getElementById('es2').value,date:d,time:document.getElementById('etm').value,room:document.getElementById('er').value,note:document.getElementById('en').value});
+  save();closeMod();notify('Нэмэгдлээ ✓','s');rExams();
+}
+function delExam(id){if(!confirm('Устгах уу?'))return;DB.exams=DB.exams.filter(e=>e.id!==id);save();rExams();notify('Устгагдлаа');}
+ 
+// ══════════ MESSAGES ══════════
+function rMsgs(){
+  const inbox=DB.msgs.filter(m=>m.toId===CU.id);
+  const sent=DB.msgs.filter(m=>m.fid===CU.id);
+  const anns=DB.anns;
+  const rm=(m,isSent)=>{
+    const other=isSent?(DB.students.find(x=>x.id===m.toId)||DB.teachers.find(x=>x.id===m.toId)):
+                       (DB.teachers.find(x=>x.id===m.fid)||DB.students.find(x=>x.id===m.fid));
+    return`<div style="padding:11px;border-radius:var(--rs);border:1px solid var(--bdr);background:${!isSent&&!m.read?'var(--blue2)':'var(--surf)'};margin-bottom:6px;cursor:pointer" onclick="openMsg('${m.id}')">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px">
+        <i class="ti ti-${isSent?'send':'inbox'}" style="color:var(--tx3)"></i>
+        <span style="font-size:13px;font-weight:${!isSent&&!m.read?700:500}">${other?other.name:'?'}</span>
+        <span style="margin-left:auto;font-size:11px;color:var(--tx3)">${m.date}</span>
+        ${!isSent&&!m.read?'<span class="bdg b-bl">Шинэ</span>':''}
+      </div>
+      <div style="font-size:13px;font-weight:600">${m.subj}</div>
+      <div style="font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.body.substring(0,70)}</div>
+    </div>`;
+  };
+  document.getElementById('ct').innerHTML=`
+    ${anns.length?`<div style="margin-bottom:1rem">${anns.map(a=>`<div style="padding:11px;border-radius:var(--rs);border:1px solid var(--yel);background:var(--yel2);margin-bottom:6px">
+      <div style="font-size:11px;font-weight:700;color:var(--yel3)">📢 ЗАРЛАЛ · ${a.date}</div>
+      <div style="font-size:13px;font-weight:600;margin-top:2px">${a.title}</div>
+      <div style="font-size:12px;color:var(--tx2)">${a.body}</div>
+      ${CR==='teacher'&&a.tid===CU.id?`<button class="btn bd" style="font-size:11px;padding:3px 8px;margin-top:6px" onclick="delAnn('${a.id}')">Устгах</button>`:''}
+    </div>`).join('')}</div>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div><div class="stit" style="margin-bottom:.7rem">📥 Ирсэн (${inbox.length})</div>
+        ${inbox.length?inbox.map(m=>rm(m,false)).join(''):`<div class="es" style="padding:1.5rem"><i class="ti ti-inbox"></i><p>Ирсэн мессеж алга</p></div>`}
+      </div>
+      <div><div class="stit" style="margin-bottom:.7rem">📤 Илгээсэн (${sent.length})</div>
+        ${sent.length?sent.map(m=>rm(m,true)).join(''):`<div class="es" style="padding:1.5rem"><i class="ti ti-send"></i><p>Алга</p></div>`}
+      </div>
+    </div>`;
+}
+function openNewMsg(){
+  const opts=DB.students.map(s=>`<option value="${s.id}">${s.name} (${s.class})</option>`).join('');
+  showMod('Мессеж илгээх',`
+    <div class="fi"><label>Хүлээн авагч</label><select id="mto"><option value="all">📢 Бүх сурагчид (зарлал)</option>${opts}</select></div>
+    <div class="fi"><label>Гарчиг</label><input id="ms" placeholder="Гарчиг"></div>
+    <div class="fi"><label>Мессеж</label><textarea id="mb2" placeholder="Агуулга..."></textarea></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bp" onclick="sendMsg()"><i class="ti ti-send"></i> Илгээх</button></div>`);
+}
+function sendMsg(){
+  const toId=document.getElementById('mto').value;
+  const subj=document.getElementById('ms').value.trim();
+  const body=document.getElementById('mb2').value.trim();
+  if(!subj||!body){notify('Гарчиг болон мессеж оруулна уу','e');return;}
+  const date=new Date().toLocaleDateString('mn');
+  if(toId==='all')DB.anns.push({id:'an'+Date.now(),tid:CU.id,title:subj,body,date});
+  else DB.msgs.push({id:'m'+Date.now(),fid:CU.id,toId,subj,body,date,read:false});
+  save();closeMod();notify('Илгээгдлээ ✓','s');rMsgs();
+}
+function openMsg(id){
+  const m=DB.msgs.find(x=>x.id===id);if(!m)return;
+  m.read=true;save();
+  const from=DB.teachers.find(x=>x.id===m.fid)||DB.students.find(x=>x.id===m.fid);
+  const canReply=m.toId===CU.id;
+  showMod(m.subj,`
+    <div style="padding:9px;background:var(--surf2);border-radius:var(--rs);margin-bottom:.9rem;font-size:12px;color:var(--tx2)">
+      Илгээсэн: <strong>${from?from.name:'?'}</strong> · ${m.date}</div>
+    <div style="font-size:13px;line-height:1.7;white-space:pre-wrap">${m.body}</div>
+    ${canReply?`<div class="fi" style="margin-top:.9rem"><label>Хариу</label><textarea id="rb" placeholder="Хариу..."></textarea></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Хаах</button><button class="btn bp" onclick="replyMsg('${m.fid}','Re: ${m.subj}')">Хариу илгээх</button></div>`
+    :`<div class="br"><button class="btn bg" onclick="closeMod()">Хаах</button></div>`}`);
+}
+function replyMsg(toId,subj){
+  const body=document.getElementById('rb').value.trim();
+  if(!body){notify('Хариу бичнэ үү','e');return;}
+  DB.msgs.push({id:'m'+Date.now(),fid:CU.id,toId,subj,body,date:new Date().toLocaleDateString('mn'),read:false});
+  save();closeMod();notify('Хариу илгээгдлээ ✓','s');rMsgs();
+}
+function delAnn(id){DB.anns=DB.anns.filter(a=>a.id!==id);save();rMsgs();}
+ 
+// ══════════ STUDENTS ══════════
+function rStudents(){
+  const pend=DB.students.filter(s=>s.teacherId===CU.id&&!s.approved);
+  const all=DB.students.filter(s=>!s.teacherId||s.teacherId===CU.id);
+  let ph='';
+  if(pend.length)ph=`<div style="background:var(--yel2);border:1px solid var(--yel);border-radius:var(--r);padding:1rem;margin-bottom:1rem">
+    <div style="font-size:13px;font-weight:700;color:var(--yel3);margin-bottom:9px"><i class="ti ti-clock"></i> Зөвшөөрөл хүлээж буй (${pend.length})</div>
+    ${pend.map(s=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07)">
+      <div style="flex:1"><strong style="font-size:13px">${s.name}</strong> <span style="font-size:12px;color:var(--tx2)">${s.class}</span></div>
+      <button class="btn bgrn" style="font-size:12px;padding:5px 9px" onclick="approveStu('${s.id}')"><i class="ti ti-check"></i> Зөвшөөрөх</button>
+      <button class="btn bd" style="font-size:12px;padding:5px 9px" onclick="rejectStu('${s.id}')"><i class="ti ti-x"></i></button>
+    </div>`).join('')}
+  </div>`;
+  const rows=all.map(s=>{
+    const gs=DB.grades.filter(g=>g.sid===s.id);
+    const avg=gs.length?Math.round(gs.reduce((a,g)=>a+g.score,0)/gs.length):null;
+    const subs=DB.homework.reduce((a,h)=>a+(h.subs.find(x=>x.sid===s.id)?1:0),0);
+    return`<tr><td><strong>${s.name}</strong></td><td>${s.class}</td><td>${subs}/${DB.homework.length}</td>
+      <td>${avg!==null?`<span class="bdg ${avg>=80?'b-gr':avg>=60?'b-yl':'b-rd'}">${avg}/100</span>`:'<span class="bdg b-bl">—</span>'}</td>
+      <td><button class="btn bg" style="font-size:12px;padding:4px 8px" onclick="viewStuDetail('${s.id}')"><i class="ti ti-chart-bar"></i></button>
+      <button class="btn bd" style="font-size:12px;padding:4px 8px;margin-left:4px" onclick="delStu('${s.id}')"><i class="ti ti-trash"></i></button></td></tr>`;
+  }).join('');
+  document.getElementById('ct').innerHTML=ph+`<div style="display:flex;justify-content:flex-end;margin-bottom:.9rem">
+    <button class="btn bp" onclick="openAddStu()"><i class="ti ti-user-plus"></i> Сурагч нэмэх</button></div>
+    <div class="tw"><table><thead><tr><th>Нэр</th><th>Анги</th><th>Илгээлт</th><th>Дундаж</th><th></th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--tx3)">Сурагч алга</td></tr>'}</tbody></table></div>`;
+}
+function approveStu(id){const s=DB.students.find(x=>x.id===id);if(s){s.approved=true;save();rStudents();notify(s.name+' зөвшөөрөгдлөө ✓','s');}}
+function rejectStu(id){if(!confirm('Татгалзах уу?'))return;DB.students=DB.students.filter(x=>x.id!==id);save();rStudents();}
+function delStu(id){if(!confirm('Устгах уу?'))return;DB.students=DB.students.filter(x=>x.id!==id);save();rStudents();notify('Устгагдлаа');}
+function openAddStu(){
+  showMod('Сурагч нэмэх',`
+    <div class="fi"><label>Бүтэн нэр</label><input id="stn"></div>
+    <div class="fr"><div class="fi"><label>Нэвтрэх нэр</label><input id="stu"></div><div class="fi"><label>Нууц үг</label><input id="stp" type="password"></div></div>
+    <div class="fi"><label>Анги</label><input id="stc" placeholder="жишээ: 10А"></div>
+    <div class="br"><button class="btn bg" onclick="closeMod()">Болих</button><button class="btn bp" onclick="saveStu()">Нэмэх</button></div>`);
+}
+function saveStu(){
+  const name=document.getElementById('stn').value.trim();
+  const user=document.getElementById('stu').value.trim();
+  const pass=document.getElementById('stp').value;
+  const cls=document.getElementById('stc').value.trim();
+  if(!name||!user||!pass||!cls){notify('Бүх талбарыг бөглөнө үү','e');return;}
+  if([...DB.teachers,...DB.students].find(x=>x.user===user)){notify('Нэвтрэх нэр аль байна','e');return;}
+  DB.students.push({id:'s'+Date.now(),name,user,pass,class:cls,teacherId:CU.id,approved:true});
+  save();closeMod();rStudents();notify(name+' нэмэгдлээ ✓','s');
+}
+function viewStuDetail(sid){
+  const s=DB.students.find(x=>x.id===sid);if(!s)return;
+  const gs=DB.grades.filter(g=>g.sid===sid);
+  const avg=gs.length?Math.round(gs.reduce((a,g)=>a+g.score,0)/gs.length):null;
+  const rows=DB.homework.map(h=>{
+    const sub=h.subs.find(x=>x.sid===sid);
+    const g=gs.find(x=>x.hwId===h.id);
+    return`<tr><td>${h.title}</td><td>${sub?'<span class="bdg b-gr">✓</span>':'<span class="bdg b-rd">✗</span>'}</td>
+      <td>${g?`<strong>${g.score}/100</strong>`:'—'}</td><td style="font-size:12px;color:var(--tx2)">${g?g.comment:''}</td></tr>`;
+  }).join('');
+  showMod(s.name,`<div style="display:flex;gap:10px;margin-bottom:.9rem">
+    <div class="sc" style="flex:1;padding:11px"><div class="sn" style="font-size:22px">${avg??'—'}</div><div class="sl">Дундаж</div></div>
+    <div class="sc" style="flex:1;padding:11px"><div class="sn" style="font-size:22px">${gs.length}</div><div class="sl">Шалгагдсан</div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Даалгавар</th><th>Илгээлт</th><th>Дүн</th><th>Сэтгэгдэл</th></tr></thead>
+  <tbody>${rows}</tbody></table></div>
+  <div class="br"><button class="btn bg" onclick="closeMod()">Хаах</button></div>`,'wide');
+}
+ 
+// ══════════ GRADES ══════════
+function rGrades(){
+  const mg=DB.grades.filter(g=>g.sid===CU.id);
+  const avg=mg.length?Math.round(mg.reduce((a,g)=>a+g.score,0)/mg.length):null;
+  const gpa=avg===null?null:avg>=90?4.0:avg>=80?3.7:avg>=70?3.3:avg>=60?2.7:avg>=50?2.0:1.0;
+  const rows=DB.homework.map(h=>{
+    const g=mg.find(x=>x.hwId===h.id);
+    const t=DB.teachers.find(x=>x.id===h.tid);
+    const sub=h.subs.find(s=>s.sid===CU.id);
+    return`<tr><td><strong>${h.title}</strong></td><td>${t?t.name:''}</td>
+      <td>${sub?'<span class="bdg b-gr">✓</span>':'<span class="bdg b-rd">✗</span>'}</td>
+      <td>${g?`<span class="bdg ${g.score>=80?'b-gr':g.score>=60?'b-yl':'b-rd'}">${g.score}/100</span>`:'<span class="bdg b-bl">—</span>'}</td>
+      <td style="font-size:12px;color:var(--tx2);max-width:160px">${g?g.comment:''}</td></tr>`;
+  }).join('');
+  const cd=mg.map((g,i)=>{const h=DB.homework.find(x=>x.id===g.hwId);return{l:h?h.title.substring(0,8):'#'+(i+1),v:g.score};});
+  document.getElementById('ct').innerHTML=`
+    <div class="sg">
+      <div class="sc"><div class="sn" style="color:var(--blue)">${avg??'—'}</div><div class="sl">Дундаж дүн</div></div>
+      <div class="sc"><div class="sn" style="color:var(--pur)">${gpa??'—'}</div><div class="sl">GPA (4.0)</div></div>
+      <div class="sc"><div class="sn" style="color:var(--yel)">${DB.homework.length-mg.length}</div><div class="sl">Хүлээгдэж буй</div></div>
+    </div>
+    ${cd.length>=2?`<div class="card" style="margin-bottom:1rem"><div class="ctit">📈 Дүнгийн явц</div><canvas id="gc" height="150" style="width:100%"></canvas></div>`:''}
+    <div class="tw"><table><thead><tr><th>Даалгавар</th><th>Багш</th><th>Илгээлт</th><th>Дүн</th><th>Сэтгэгдэл</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--tx3)">Дүн алга</td></tr>'}</tbody></table></div>`;
+  if(cd.length>=2)setTimeout(()=>drawChart('gc',cd),60);
+}
+function drawChart(id,data){
+  const canvas=document.getElementById(id);if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth||600;canvas.width=W;
+  const H=150,pad=38,n=data.length,xStep=(W-pad*2)/(n-1);
+  const cs=getComputedStyle(document.documentElement);
+  const ac=cs.getPropertyValue('--blue').trim()||'#2563eb';
+  const tx=cs.getPropertyValue('--tx').trim()||'#111';
+  const bd=cs.getPropertyValue('--bdr').trim()||'#eee';
+  ctx.clearRect(0,0,W,H);
+  [0,25,50,75,100].forEach(v=>{
+    const y=pad+(100-v)*(H-pad*2)/100;
+    ctx.strokeStyle=bd;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();
+    ctx.fillStyle=tx;ctx.font='10px Outfit,sans-serif';ctx.textAlign='right';ctx.fillText(v,pad-4,y+3);
+  });
+  ctx.beginPath();ctx.strokeStyle=ac;ctx.lineWidth=2.5;ctx.lineJoin='round';
+  data.forEach((d,i)=>{const x=pad+i*xStep,y=pad+(100-d.v)*(H-pad*2)/100;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();
+  ctx.beginPath();
+  data.forEach((d,i)=>{const x=pad+i*xStep,y=pad+(100-d.v)*(H-pad*2)/100;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.lineTo(pad+(n-1)*xStep,H-pad);ctx.lineTo(pad,H-pad);ctx.closePath();ctx.fillStyle=ac+'20';ctx.fill();
+  data.forEach((d,i)=>{
+    const x=pad+i*xStep,y=pad+(100-d.v)*(H-pad*2)/100;
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle=ac;ctx.fill();
+    ctx.fillStyle=tx;ctx.font='bold 11px Outfit,sans-serif';ctx.textAlign='center';ctx.fillText(d.v,x,y-8);
+    ctx.fillStyle='#888';ctx.font='9px Outfit,sans-serif';ctx.fillText(d.l,x,H-pad+13);
+  });
+}
+ 
+// ══════════ RANKING ══════════
+function rRanking(){
+  const studs=DB.students.filter(s=>s.approved!==false);
+  const ranked=studs.map(s=>{
+    const gs=DB.grades.filter(g=>g.sid===s.id);
+    const avg=gs.length?Math.round(gs.reduce((a,g)=>a+g.score,0)/gs.length):0;
+    const subs=DB.homework.reduce((a,h)=>a+(h.subs.find(x=>x.sid===s.id)?1:0),0);
+    const att=DB.attend.flatMap(a=>a.records||[]).filter(r=>r.sid===s.id&&r.status==='present').length;
+    const score=Math.round(avg*0.6+subs*5+att*2);
+    const badges=[];
+    if(avg>=90)badges.push('🏆');
+    if(subs===DB.homework.length&&DB.homework.length>0)badges.push('📚');
+    if(att>=10)badges.push('⭐');
+    return{...s,avg,subs,score,badges};
+  }).sort((a,b)=>b.score-a.score);
+  const me=ranked.find(s=>s.id===CU.id);
+  const mr=ranked.findIndex(s=>s.id===CU.id)+1;
+  const mc=['#FFD700','#C0C0C0','#CD7F32'];
+  document.getElementById('ct').innerHTML=`
+    ${me?`<div style="background:var(--blue2);border:1px solid var(--blue);border-radius:var(--r);padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:12px">
+      <div style="font-size:28px;font-weight:800;color:var(--blue)">#${mr}</div>
+      <div><div style="font-weight:700">Миний байр</div><div style="font-size:12px;color:var(--tx2)">${me.score} оноо · Дундаж: ${me.avg}/100</div></div>
+      <div style="margin-left:auto;font-size:18px">${me.badges.join('')}</div>
+    </div>`:''}
+    <div class="card">
+      <div class="ctit">🏆 Ангийн рейтинг</div>
+      ${ranked.map((s,i)=>`<div style="display:flex;align-items:center;gap:11px;padding:9px ${s.id===CU.id?'10px':'0'};border-bottom:1px solid var(--bdr2);border-radius:${s.id===CU.id?'var(--rs)':0};background:${s.id===CU.id?'var(--blue2)':'transparent'}">
+        <div style="width:26px;height:26px;border-radius:50%;background:${i<3?mc[i]:'var(--surf2)'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:${i<3?'#fff':'var(--tx3)'};">${i+1}</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:${s.id===CU.id?700:500}">${s.id===CU.id?s.name:'🔒 Нууц'} <span style="font-size:11px;color:var(--tx3)">${s.class}</span></div>
+        <div style="font-size:11px;color:var(--tx3)">${s.subs} даалгавар · ${s.avg}/100</div></div>
+        <div style="font-size:15px">${s.badges.join('')}</div>
+        <div style="font-size:14px;font-weight:700;color:var(--blue);min-width:36px;text-align:right">${s.score}</div>
+      </div>`).join('')||'<div class="es"><p>Сурагч алга</p></div>'}
+    </div>
+    <div style="margin-top:.9rem;padding:9px;border-radius:var(--rs);background:var(--surf2);font-size:11px;color:var(--tx3)">Оноо = Дундаж×0.6 + Даалгавар×5 + Ирц×2 · Нэр нууцтайгаар харагдана</div>`;
+}
+ 
+// ══════════ AI ══════════
+function rAI(){
+  if(CR==='teacher'){
+    document.getElementById('ct').innerHTML=`
+      <div class="aip" style="margin-bottom:1rem"><div style="display:flex;align-items:center;gap:7px"><div class="aidot"></div><span style="font-size:13px;font-weight:700;color:var(--pur3)">✨ AI Шинжилгээ</span></div>
+        <div class="aib">Сурагчдын гүйцэтгэл, хичээлийн явцыг шинжлэн зөвлөгөө аваарай.</div></div>
+      <div class="card" style="margin-bottom:1rem"><div class="ctit">Шинжилгээ сонгох</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiRun('perf')"><i class="ti ti-chart-line" style="font-size:20px"></i>Ангийн гүйцэтгэл</button>
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiRun('hw')"><i class="ti ti-clipboard-check" style="font-size:20px"></i>Даалгаврын шинжилгээ</button>
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiRun('sch')"><i class="ti ti-calendar-stats" style="font-size:20px"></i>Хуваарийн үнэлгээ</button>
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiRun('tips')"><i class="ti ti-bulb" style="font-size:20px"></i>Заах аргын зөвлөгөө</button>
+        </div>
+      </div>
+      <div id="air"></div>
+      <div class="card"><div class="ctit">Асуулт асуух</div>
+        <div class="fi"><textarea id="aiq" placeholder="жишээ: Сурагчдад математикийг хэрхэн сонирхолтой заах вэ?"></textarea></div>
+        <div class="br"><button class="btn bp" onclick="aiCustom()"><i class="ti ti-sparkles"></i> Асуух</button></div>
+      </div>`;
+  } else {
+    document.getElementById('ct').innerHTML=`
+      <div class="aip" style="margin-bottom:1rem"><div style="display:flex;align-items:center;gap:7px"><div class="aidot"></div><span style="font-size:13px;font-weight:700;color:var(--pur3)">✨ Хувийн AI зөвлөгч</span></div>
+        <div class="aib">Таны сурлагад тулгуурлан хувийн зөвлөгөө өгнө.</div></div>
+      <div class="card" style="margin-bottom:1rem"><div class="ctit">Зөвлөгөө авах</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiStu('plan')"><i class="ti ti-calendar-plus" style="font-size:20px"></i>Судалгааны төлөвлөгөө</button>
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiStu('grade')"><i class="ti ti-chart-bar" style="font-size:20px"></i>Дүнгийн үнэлгээ</button>
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiStu('hw')"><i class="ti ti-pencil" style="font-size:20px"></i>Даалгаврын зөвлөгөө</button>
+          <button class="btn bg" style="padding:13px;flex-direction:column;gap:5px;height:auto" onclick="aiStu('moti')"><i class="ti ti-heart" style="font-size:20px"></i>Урам зориг</button>
+        </div>
+      </div>
+      <div id="air"></div>
+      <div class="card"><div class="ctit">Асуулт асуух</div>
+        <div class="fi"><textarea id="aiq" placeholder="жишээ: Математикийн шалгалтад хэрхэн бэлдэх вэ?"></textarea></div>
+        <div class="br"><button class="btn bp" onclick="aiCustom()"><i class="ti ti-sparkles"></i> Асуух</button></div>
+      </div>`;
+  }
+}
+function aiLoading(){document.getElementById('air').innerHTML=`<div class="aip"><div style="display:flex;align-items:center;gap:7px"><div class="aidot"></div><span style="font-size:13px;font-weight:700;color:var(--pur3)">Шинжилж байна...</span></div><div class="aib" style="font-style:italic;color:var(--tx3)">Хэдэн секунд хүлээнэ үү...</div></div>`;}
+function aiShow(txt){document.getElementById('air').innerHTML=`<div class="aip" style="margin-bottom:1rem"><div style="display:flex;align-items:center;gap:7px"><div class="aidot"></div><span style="font-size:13px;font-weight:700;color:var(--pur3)">✨ Үр дүн</span></div><div class="aib">${txt}</div></div>`;}
+function callAI(prompt){
+  return new Promise(function(resolve,reject){
+    var xhr=new XMLHttpRequest();
+    xhr.open('POST','https://api.anthropic.com/v1/messages',true);
+    xhr.setRequestHeader('Content-Type','application/json');
+    xhr.onload=function(){
+      if(xhr.status===200){
+        try{var d=JSON.parse(xhr.responseText);resolve(d.content.map(function(c){return c.text||'';}).join(''));}
+        catch(e){reject(e);}
+      }else{reject(new Error(xhr.status));}
+    };
+    xhr.onerror=function(){reject(new Error('Network error'));};
+    xhr.send(JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]}));
+  });
+}
+function aiRun(type){
+  const ml=DB.lessons.filter(l=>l.tid===CU.id).length;
+  const mh=DB.homework.filter(h=>h.tid===CU.id);
+  const ctx=`Монгол сургуулийн багш. Нэр: ${CU.name}, хичээл: ${CU.subject}. Хичээл: ${ml}. Даалгавар: ${mh.length}. Сурагч: ${DB.students.length}. Дүн: ${JSON.stringify(DB.grades.slice(0,8))}.`;
+  const ps={perf:`${ctx} Ангийн гүйцэтгэлийг шинжилж богино тайлан бич. Монгол хэлээр.`,hw:`${ctx} Даалгаврын илгээлтийн явцыг шинжилж зөвлөмж өг. Монгол хэлээр.`,sch:`${ctx} Хичээлийн хуваарийг үнэлж оновчлох зөвлөгөө өг. Монгол хэлээр.`,tips:`${ctx} ${CU.subject} хичээлийг сонирхолтой заах 5 арга санаа өг. Монгол хэлээр.`};
+  aiLoading();callAI(ps[type]).then(function(r){aiShow(r.replace(/\n/g,'<br>'));}).catch(function(){aiShow('Алдаа гарлаа. Интернет холболтоо шалгана уу.');});
+}
+function aiStu(type){
+  const mg=DB.grades.filter(g=>g.sid===CU.id);
+  const avg=mg.length?Math.round(mg.reduce((a,g)=>a+g.score,0)/mg.length):null;
+  const ctx=`Монгол сургуулийн сурагч. Нэр: ${CU.name}, анги: ${CU.class}. Дундаж дүн: ${avg??'алга'}. Даалгаврын мэдээлэл: ${JSON.stringify(DB.homework.map(h=>({title:h.title,sent:!!h.subs.find(s=>s.sid===CU.id),score:((function(){var _g=mg.find(function(g){return g.hwId===h.id;});return _g?_g.score:undefined;})())})))}`;
+  const ps={plan:`${ctx} 1 долоо хоногийн судалгааны хуваарь гарга. Монгол хэлээр.`,grade:`${ctx} Дүнд суурилсан тодорхой зөвлөгөө өг. Монгол хэлээр.`,hw:`${ctx} Даалгаврын гүйцэтгэлийг сайжруулах зөвлөгөө өг. Монгол хэлээр.`,moti:`${ctx} Урам зориг өгөх богино захидал бич. Монгол хэлээр.`};
+  aiLoading();callAI(ps[type]).then(function(r){aiShow(r.replace(/\n/g,'<br>'));}).catch(function(){aiShow('Алдаа гарлаа.');});
+}
+function aiCustom(){
+  const q=document.getElementById('aiq').value.trim();
+  if(!q){notify('Асуулт бичнэ үү','e');return;}
+  const ctx=CR==='teacher'?`Монгол сургуулийн багш ${CU.name}-д зориулсан AI. Асуулт: ${q} Монгол хэлээр хариулна уу.`:`Монгол сургуулийн сурагч ${CU.name}-д зориулсан AI. Асуулт: ${q} Монгол хэлээр хариулна уу.`;
+  aiLoading();callAI(ctx).then(function(r){aiShow(r.replace(/\n/g,'<br>'));}).catch(function(){aiShow('Алдаа гарлаа.');});
+}
+ 
+// ══════════ UTILS ══════════
+function showMod(title,body,size){
+  const b=document.getElementById('mbox');
+  b.className='mb'+(size==='wide'?' wide':'');
+  b.innerHTML=`<h3>${title}</h3>${body}`;
+  document.getElementById('mbg').classList.add('open');
+}
+function closeMod(e){if(!e||e.target===document.getElementById('mbg'))document.getElementById('mbg').classList.remove('open');}
+function notify(msg,type=''){
+  const st=document.getElementById('ns');
+  const n=document.createElement('div');n.className='nf';
+  const ic={s:'ti-circle-check',e:'ti-alert-circle','':`ti-info-circle`};
+  n.innerHTML=`<i class="ti ${ic[type]||ic['']}"></i>${msg}`;
+  if(type==='e')n.style.background='var(--red)';
+  if(type==='s')n.style.background='var(--green)';
+  st.appendChild(n);
+  setTimeout(()=>{n.style.transition='opacity .3s';n.style.opacity='0';setTimeout(()=>n.remove(),320)},2500);
+}
+function toggleTheme(){
+  dark=!dark;document.documentElement.className=dark?'dark-mode':'';
+  localStorage.setItem('edu_dk',dark?'1':'0');
+  document.getElementById('thi').className='ti '+(dark?'ti-sun':'ti-moon');
+}
+if(dark)document.getElementById('thi').className='ti ti-sun';
+</script>
+</body>
+</html>
